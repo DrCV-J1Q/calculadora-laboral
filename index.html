@@ -524,14 +524,6 @@
         .btn-exito { background-color: var(--success); }
         .btn-exito:hover { background-color: var(--success-hover); }
 
-        .btn-secundario {
-            background-color: #f1f5f9;
-            color: #334155;
-            border-color: #cbd5e1;
-            box-shadow: none;
-        }
-        .btn-secundario:hover { background-color: #e2e8f0; }
-
         .barra-acciones-inferior {
             display: flex;
             flex-wrap: wrap;
@@ -589,6 +581,41 @@
             display: flex;
             align-items: center;
             gap: 10px;
+        }
+
+        .estado-der {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-privacidad-top {
+            width: auto;
+            min-height: 30px;
+            margin: 0;
+            padding: 4px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(30, 41, 59, 0.92);
+            color: #f8fafc;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-privacidad-top:hover {
+            background: rgba(51, 65, 85, 0.95);
+            border-color: rgba(180, 211, 44, 0.5);
+        }
+
+        .btn-privacidad-top.activo {
+            border-color: #f59e0b;
+            color: #fde68a;
         }
 
         .bienvenida-pill {
@@ -704,7 +731,7 @@
             border: 1px solid #e2e8f0;
             border-radius: 14px;
             padding: 14px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             box-shadow: inset 0 1px 0 #ffffff;
         }
 
@@ -759,6 +786,79 @@
             font-size: 14px;
             font-weight: 800;
             color: var(--success);
+        }
+
+        /* PLANTILLAS RÁPIDAS Y ALERTA DE LÍMITE DE HORAS EXTRAS */
+        .barra-herramientas-planilla {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+
+        .plantilla-rapida-grupo {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .plantilla-input-hora {
+            width: 108px;
+            margin: 0;
+            padding: 5px 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+        }
+
+        .limite-horas-grupo {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .limite-horas-input {
+            width: 68px;
+            margin: 0;
+            padding: 5px 7px;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-align: center;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+        }
+
+        .alerta-horas-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .alerta-horas-banner.visible {
+            display: flex;
         }
 
         .kpi-selector-periodo-bar {
@@ -1054,7 +1154,38 @@
             border-radius: 3px;
         }
 
-        /* CUADRO COMPARATIVO DE HORAS EXTRAS ENTRE DOS MESES */
+        /* GRÁFICO SVG TENDENCIA MENSUAL */
+        .kpi-grafico-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 14px;
+        }
+
+        .kpi-grafico-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .kpi-grafico-header h3 {
+            margin: 0;
+            border-left-color: var(--success);
+        }
+
+        .kpi-grafico-scroll {
+            width: 100%;
+            overflow-x: auto;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 8px;
+        }
+
         .kpi-comparativa-box {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
@@ -1156,20 +1287,9 @@
             border-top: 2px solid #64748b;
         }
 
-        .var-positiva {
-            color: #047857;
-            font-weight: 800;
-        }
-
-        .var-negativa {
-            color: #b91c1c;
-            font-weight: 800;
-        }
-
-        .var-neutra {
-            color: #64748b;
-            font-weight: 700;
-        }
+        .var-positiva { color: #047857; font-weight: 800; }
+        .var-negativa { color: #b91c1c; font-weight: 800; }
+        .var-neutra { color: #64748b; font-weight: 700; }
 
         .tabla-contenedor {
             border-radius: 10px;
@@ -1541,9 +1661,7 @@
             font-weight: 800;
         }
 
-        .qfm-linea-deuda {
-            color: #b91c1c;
-        }
+        .qfm-linea-deuda { color: #b91c1c; }
 
         .qfm-linea-real {
             padding: 8px 10px;
@@ -1603,6 +1721,41 @@
             font-weight: 900;
             font-variant-numeric: tabular-nums;
             letter-spacing: -0.3px;
+        }
+
+        /* PRÉSTAMOS / CUOTAS RECURRENTES */
+        .tabla-prestamos {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #ffffff;
+            min-width: 680px;
+        }
+
+        .tabla-prestamos th {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 8px;
+            border: 1px solid #334155;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .tabla-prestamos td {
+            padding: 6px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        .input-prestamo-celda {
+            width: 100%;
+            margin: 0;
+            padding: 5px 7px;
+            font-size: 12.5px;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #f8fafc;
         }
 
         .tabla-beneficios {
@@ -1704,7 +1857,7 @@
 
         @media print {
             body { background: white !important; color: black; display: block; padding: 0; }
-            #seccionLogin, .columna-youtube, .backdrop-movil, .barra-estado-superior, .barra-acciones-inferior, .barra-sincronizacion, .panel-filtros-pro, .barra-herramientas-rol, .resumen-dinero-barra, .btn-extraer-neto, .btn-qfm-quitar, .kpi-selector-periodo-bar, .kpi-comparativa-selectores, .btn-limpiar-fila {
+            #seccionLogin, .columna-youtube, .backdrop-movil, .barra-estado-superior, .barra-acciones-inferior, .barra-sincronizacion, .panel-filtros-pro, .barra-herramientas-planilla, .alerta-horas-banner, .barra-herramientas-rol, .resumen-dinero-barra, .btn-extraer-neto, .btn-qfm-quitar, .kpi-selector-periodo-bar, .kpi-comparativa-selectores, .btn-limpiar-fila {
                 display: none !important;
             }
             .area-contenido-yt { padding: 0; display: block; }
@@ -1717,7 +1870,7 @@
                 display: block !important;
                 animation: none !important;
             }
-            .input-hora-excel, .select-tipo-excel, .input-rol, .rol-input-fecha, .input-monto-tabla, .input-qfm-concepto, .input-qfm-monto {
+            .input-hora-excel, .select-tipo-excel, .input-rol, .rol-input-fecha, .input-monto-tabla, .input-qfm-concepto, .input-qfm-monto, .input-prestamo-celda {
                 border: none !important;
                 background: transparent !important;
                 padding: 0 !important;
@@ -1725,7 +1878,7 @@
                 color: #000000 !important;
                 -webkit-appearance: none;
             }
-            .tabla-excel th, .celda-subtotal-label, .fila-finde td.celda-dia, .fila-finde td.celda-fecha, .fila-feriado td.celda-dia, .fila-feriado td.celda-fecha, .pill-mes-activo, .tabla-rol th, .celda-gris-total, .qfm-tarjeta-head, .qfm-banner-total, .tabla-comparativa-kpi th {
+            .tabla-excel th, .celda-subtotal-label, .fila-finde td.celda-dia, .fila-finde td.celda-fecha, .fila-feriado td.celda-dia, .fila-feriado td.celda-fecha, .pill-mes-activo, .tabla-rol th, .celda-gris-total, .qfm-tarjeta-head, .qfm-banner-total, .tabla-comparativa-kpi th, .tabla-prestamos th {
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
@@ -1831,6 +1984,17 @@
             <div class="yt-separador"></div>
             <div class="yt-seccion-titulo">Acciones</div>
 
+            <div class="yt-item" onclick="exportarCSVPeriodo()">
+                <span class="miniatura-pro miniatura-pdf" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                </span>
+                <span class="yt-item-texto">Exportar CSV</span>
+            </div>
+
             <div class="yt-item" onclick="exportarReporteMensual()">
                 <span class="miniatura-pro miniatura-pdf" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
@@ -1865,10 +2029,16 @@
                         <span id="saludoUsuario"></span>
                     </span>
                 </div>
-                <span id="fechaHoraActual" class="reloj-actual"></span>
+                <div class="estado-der">
+                    <button type="button" class="btn-privacidad-top" id="btnPrivacidad" onclick="alternarModoPrivacidad()" title="Ocultar o mostrar montos">
+                        <span id="iconoPrivacidad">👁️</span>
+                        <span id="textoPrivacidad">Montos Visibles</span>
+                    </button>
+                    <span id="fechaHoraActual" class="reloj-actual"></span>
+                </div>
             </div>
 
-            <!-- PESTAÑA INICIO: RESUMEN EJECUTIVO KPI + CUADRO COMPARATIVO ENTRE DOS MESES -->
+            <!-- PESTAÑA INICIO: RESUMEN EJECUTIVO KPI + COMPARATIVO + GRÁFICO SVG -->
             <div class="contenedor contenedor-ancho oculto" id="bloqueKpi">
                 <h2>PANEL GENERAL KPI — HORAS EXTRAS Y RECARGOS</h2>
 
@@ -1986,6 +2156,17 @@
                     </div>
                 </div>
 
+                <!-- GRÁFICO DE BARRAS MENSUAL (SVG PURO) -->
+                <div class="kpi-grafico-box">
+                    <div class="kpi-grafico-header">
+                        <h3>📈 Tendencia Anual de Horas Extras ($)</h3>
+                        <span style="font-size:12px; font-weight:700; color:#475569;" id="etiquetaGraficoAnio">Año 2026</span>
+                    </div>
+                    <div class="kpi-grafico-scroll">
+                        <svg id="graficoTendenciaAnual" viewBox="0 0 780 210" width="100%" height="210" style="min-width:620px; display:block;"></svg>
+                    </div>
+                </div>
+
                 <!-- CUADRO COMPARATIVO DE HORAS EXTRAS ENTRE DOS MESES -->
                 <div class="kpi-comparativa-box">
                     <div class="kpi-comparativa-header">
@@ -2094,6 +2275,25 @@
                     </div>
                 </div>
 
+                <!-- PLANTILLAS RÁPIDAS DE JORNADA Y LÍMITE DE HORAS EXTRAS -->
+                <div class="barra-herramientas-planilla">
+                    <div class="plantilla-rapida-grupo">
+                        <span style="font-size:11.5px; font-weight:800; color:#334155;">⚡ Plantilla rápida (días normales vacíos):</span>
+                        <input type="time" id="plantillaEntrada" class="plantilla-input-hora" value="08:00">
+                        <input type="time" id="plantillaSalida" class="plantilla-input-hora" value="18:00">
+                        <button type="button" class="btn-mini" onclick="aplicarPlantillaJornada()">Aplicar</button>
+                    </div>
+
+                    <div class="limite-horas-grupo">
+                        <label for="limiteHorasPeriodo" style="margin:0; font-size:11px; text-transform:none;">🚨 Límite periodo (hrs):</label>
+                        <input type="number" id="limiteHorasPeriodo" class="limite-horas-input" value="40" min="1" max="300" oninput="recalcularPlanillaCompleta()">
+                    </div>
+                </div>
+
+                <div class="alerta-horas-banner" id="alertaHorasBanner">
+                    <span id="alertaHorasTexto">⚠️ Has superado el límite configurado de horas extras en este periodo.</span>
+                </div>
+
                 <div class="tabla-contenedor">
                     <table class="tabla-excel" id="tablaPlanillaExcel">
                         <thead>
@@ -2122,6 +2322,7 @@
                 <div class="barra-sincronizacion">
                     <span>📱 <strong>Datos entre PC y Celular:</strong> Exporta tu respaldo del usuario para abrirlo en otro dispositivo.</span>
                     <div class="barra-sincronizacion-botones">
+                        <button type="button" class="btn-mini" onclick="exportarCSVPeriodo()">📄 Exportar CSV</button>
                         <button type="button" class="btn-mini" onclick="exportarRespaldoUsuario()">⬇️ Exportar Datos</button>
                         <button type="button" class="btn-mini" onclick="document.getElementById('inputImportarRespaldo').click()">⬆️ Cargar Datos</button>
                         <input type="file" id="inputImportarRespaldo" accept=".json" class="oculto" onchange="importarRespaldoUsuario(event)">
@@ -2248,7 +2449,7 @@
                 </div>
             </div>
 
-            <!-- PESTAÑA 3: BENEFICIOS SOCIALES + CONTROL QUINCENA / FIN DE MES -->
+            <!-- PESTAÑA 3: BENEFICIOS SOCIALES + CONTROL QUINCENA / FIN DE MES + PRÉSTAMOS -->
             <div class="contenedor contenedor-ancho oculto" id="bloqueBeneficios">
                 <h2>CONTROL QUINCENA / FIN DE MES Y BENEFICIOS SOCIALES</h2>
 
@@ -2322,6 +2523,29 @@
                         <span>Balance neto disponible tras descuentos registrados</span>
                     </div>
                     <div class="qfm-banner-monto" id="qfmTotalAPercibir">$ 0.00</div>
+                </div>
+
+                <!-- SEGUIMIENTO DE PRÉSTAMOS / COMPRAS EN CUOTAS -->
+                <h3>SEGUIMIENTO DE PRÉSTAMOS Y CUOTAS RESTANTES</h3>
+                <div class="barra-herramientas-rol">
+                    <button type="button" class="btn-mini" onclick="agregarFilaPrestamo()">➕ Agregar Préstamo / Cuota</button>
+                </div>
+                <div class="tabla-contenedor">
+                    <table class="tabla-prestamos" id="tablaPrestamos">
+                        <thead>
+                            <tr>
+                                <th>DETALLE / ACREEDOR</th>
+                                <th>VALOR CUOTA ($)</th>
+                                <th>TOTAL CUOTAS</th>
+                                <th>CUOTAS PAGADAS</th>
+                                <th>CUOTAS RESTANTES</th>
+                                <th>SALDO PENDIENTE ($)</th>
+                                <th>QUITAR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoPrestamos"></tbody>
+                        <tfoot id="piePrestamos"></tfoot>
+                    </table>
                 </div>
 
                 <h3>HISTORIAL MENSUAL DE INGRESOS (CÁLCULO DÉCIMO TERCERO)</h3>
@@ -2400,6 +2624,35 @@
         let nombreActivo = "";
         let filasPlanillaData = [];
         let filasQFMData = [];
+        let prestamosData = [];
+        let modoPrivacidadActivo = false;
+
+        function fmtDinero(valor, conEspacio = false) {
+            const num = parseFloat(valor) || 0;
+            if (modoPrivacidadActivo) {
+                return conEspacio ? "$ ••••" : "$••••";
+            }
+            return conEspacio ? `$ ${num.toFixed(2)}` : `$${num.toFixed(2)}`;
+        }
+
+        function alternarModoPrivacidad() {
+            modoPrivacidadActivo = !modoPrivacidadActivo;
+            const btn = document.getElementById("btnPrivacidad");
+            const icono = document.getElementById("iconoPrivacidad");
+            const texto = document.getElementById("textoPrivacidad");
+
+            if (btn) btn.classList.toggle("activo", modoPrivacidadActivo);
+            if (icono) icono.innerText = modoPrivacidadActivo ? "🙈" : "👁️";
+            if (texto) texto.innerText = modoPrivacidadActivo ? "Montos Ocultos" : "Montos Visibles";
+
+            recalcularPlanillaCompleta();
+            recalcularRol();
+            recalcularControlQFM();
+            renderizarPrestamos();
+            renderizarTablaDecimoTercero();
+            recalcularBeneficiosExtra();
+            actualizarVistaKPI();
+        }
 
         function alternarColumnaYoutube() {
             const columna = document.getElementById("columnaYoutube");
@@ -2505,15 +2758,51 @@
                 generarPlanillaMes();
                 cargarDatosRolGuardados();
                 cargarControlQFM();
+                cargarPrestamos();
                 cargarBeneficiosAnuales();
                 actualizarVistaKPI();
                 actualizarComparativoDosMeses();
+                dibujarGraficoTendenciaAnual();
             } else {
                 errorMsg.classList.remove('oculto');
                 loginCard.classList.remove('animar-shake');
                 void loginCard.offsetWidth;
                 loginCard.classList.add('animar-shake');
             }
+        }
+
+        function exportarCSVPeriodo() {
+            const mesIdx = parseInt(document.getElementById('selectorMes').value, 10);
+            const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
+            const lineas = [
+                ["Fecha", "Dia", "Tipo Dia", "Entrada", "Salida", "Horas 50%", "Horas 100%", "Pago 50% ($)", "Pago 100% ($)"]
+            ];
+
+            filasPlanillaData.forEach(f => {
+                lineas.push([
+                    f.fechaTexto,
+                    f.nombreDia,
+                    f.tipoDia,
+                    f.entrada || "",
+                    f.salida || "",
+                    horasDecimalAHHMM(f.h50),
+                    horasDecimalAHHMM(f.h100),
+                    (f.pago50 || 0).toFixed(2),
+                    (f.pago100 || 0).toFixed(2)
+                ]);
+            });
+
+            const csvContent = "\uFEFF" + lineas.map(row =>
+                row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(";")
+            ).join("\n");
+
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const enlace = document.createElement("a");
+            enlace.href = url;
+            enlace.download = `horas_extras_${NOMBRES_MESES[mesIdx].toLowerCase()}_${anio}.csv`;
+            enlace.click();
+            URL.revokeObjectURL(url);
         }
 
         function exportarRespaldoUsuario() {
@@ -2568,9 +2857,11 @@
                     generarPlanillaMes();
                     cargarDatosRolGuardados();
                     cargarControlQFM();
+                    cargarPrestamos();
                     cargarBeneficiosAnuales();
                     actualizarVistaKPI();
                     actualizarComparativoDosMeses();
+                    dibujarGraficoTendenciaAnual();
                     alert("✅ Datos del usuario cargados correctamente.");
                 } catch (err) {
                     alert("❌ No se pudo leer el archivo JSON.");
@@ -2601,6 +2892,7 @@
                 sincronizarSelectoresPeriodo("planilla");
                 actualizarVistaKPI();
                 actualizarComparativoDosMeses();
+                dibujarGraficoTendenciaAnual();
             } else if (menu === 'CALCULADORA') {
                 tabCalc.classList.add('activa');
                 seccionCalc.classList.remove('oculto');
@@ -2617,6 +2909,7 @@
                 activarAnimacionSeccion(seccionBen);
                 actualizarEtiquetaMesAnioBeneficios();
                 renderizarControlQFM();
+                renderizarPrestamos();
                 renderizarTablaDecimoTercero();
                 recalcularBeneficiosExtra();
             }
@@ -2671,6 +2964,78 @@
             const mesIdx = parseInt(document.getElementById('selectorMes').value, 10);
             const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
             document.getElementById('mesAnioBeneficiosEtiqueta').innerText = `${NOMBRES_MESES[mesIdx]} ${anio}`;
+        }
+
+        /* PLANTILLA RÁPIDA DE JORNADA */
+        function aplicarPlantillaJornada() {
+            const entradaDef = document.getElementById("plantillaEntrada").value;
+            const salidaDef = document.getElementById("plantillaSalida").value;
+            if (!entradaDef || !salidaDef) return;
+
+            let aplicados = 0;
+            filasPlanillaData.forEach((fila, idx) => {
+                const tipo = document.getElementById(`tipoFila_${idx}`).value;
+                const inpEnt = document.getElementById(`entradaFila_${idx}`);
+                const inpSal = document.getElementById(`salidaFila_${idx}`);
+                if (tipo === "NORMAL" && !inpEnt.value && !inpSal.value) {
+                    inpEnt.value = entradaDef;
+                    inpSal.value = salidaDef;
+                    aplicados++;
+                }
+            });
+
+            recalcularPlanillaCompleta();
+            if (aplicados === 0) {
+                alert("No había días normales vacíos para aplicar la plantilla.");
+            }
+        }
+
+        /* GRÁFICO SVG DE TENDENCIA ANUAL */
+        function dibujarGraficoTendenciaAnual() {
+            const svg = document.getElementById("graficoTendenciaAnual");
+            if (!svg || !usuarioActivo) return;
+            const anio = parseInt(document.getElementById("kpiSelectorAnio").value, 10) || 2026;
+            const sueldoBase = parseFloat(document.getElementById("sueldo").value) || 0;
+            const etqAnio = document.getElementById("etiquetaGraficoAnio");
+            if (etqAnio) etqAnio.innerText = `Año ${anio}`;
+
+            const valoresMes = NOMBRES_MESES.map((_, idx) => calcularResumenPeriodo(anio, idx, sueldoBase).totalDinero);
+            const maxVal = Math.max(10, ...valoresMes);
+
+            const width = 780;
+            const height = 210;
+            const padLeft = 48;
+            const padRight = 18;
+            const padTop = 26;
+            const padBottom = 32;
+            const plotW = width - padLeft - padRight;
+            const plotH = height - padTop - padBottom;
+            const stepX = plotW / 12;
+            const barW = Math.max(18, stepX * 0.56);
+
+            let contenido = `
+                <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="#cbd5e1" stroke-width="1"/>
+                <text x="${padLeft - 6}" y="${padTop + 6}" text-anchor="end" font-size="10" fill="#64748b">${modoPrivacidadActivo ? "••" : "$" + maxVal.toFixed(0)}</text>
+                <text x="${padLeft - 6}" y="${padTop + plotH}" text-anchor="end" font-size="10" fill="#64748b">$0</text>
+            `;
+
+            valoresMes.forEach((val, i) => {
+                const ratio = val / maxVal;
+                const barH = Math.max(2, ratio * plotH);
+                const x = padLeft + i * stepX + (stepX - barW) / 2;
+                const y = padTop + plotH - barH;
+                const cortoMes = NOMBRES_MESES[i].slice(0, 3);
+                const labelVal = modoPrivacidadActivo ? "••" : (val > 0 ? `$${val.toFixed(0)}` : "");
+
+                contenido += `
+                    <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5" fill="${val > 0 ? '#2563eb' : '#e2e8f0'}"/>
+                    <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${labelVal}</text>
+                    <text x="${(x + barW / 2).toFixed(1)}" y="${padTop + plotH + 16}" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${cortoMes}</text>
+                `;
+            });
+
+            svg.innerHTML = contenido;
         }
 
         /* CALCULO DE RESUMEN PARA CUALQUIER MES/AÑO GUARDADO */
@@ -2746,6 +3111,7 @@
                     label: "Horas Extras 50% (Tiempo)",
                     valA: resA.h50,
                     valB: resB.h50,
+                    esDinero: false,
                     fmt: (v) => `${horasDecimalAHHMM(v)} hrs`,
                     fmtDiff: (d) => `${horasDecimalAHHMM(d)} hrs`,
                     esTotal: false
@@ -2754,6 +3120,7 @@
                     label: "Horas Extras 100% (Tiempo)",
                     valA: resA.h100,
                     valB: resB.h100,
+                    esDinero: false,
                     fmt: (v) => `${horasDecimalAHHMM(v)} hrs`,
                     fmtDiff: (d) => `${horasDecimalAHHMM(d)} hrs`,
                     esTotal: false
@@ -2762,6 +3129,7 @@
                     label: "Horas Nocturnas 25% (Tiempo)",
                     valA: resA.hNoct,
                     valB: resB.hNoct,
+                    esDinero: false,
                     fmt: (v) => `${horasDecimalAHHMM(v)} hrs`,
                     fmtDiff: (d) => `${horasDecimalAHHMM(d)} hrs`,
                     esTotal: false
@@ -2770,30 +3138,34 @@
                     label: "Pago Extras 50% ($)",
                     valA: resA.pago50,
                     valB: resB.pago50,
-                    fmt: (v) => `$${v.toFixed(2)}`,
-                    fmtDiff: (d) => `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
+                    esDinero: true,
+                    fmt: (v) => fmtDinero(v),
+                    fmtDiff: (d) => modoPrivacidadActivo ? "$ ••••" : `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
                     esTotal: false
                 },
                 {
                     label: "Pago Extras 100% ($)",
                     valA: resA.pago100,
                     valB: resB.pago100,
-                    fmt: (v) => `$${v.toFixed(2)}`,
-                    fmtDiff: (d) => `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
+                    esDinero: true,
+                    fmt: (v) => fmtDinero(v),
+                    fmtDiff: (d) => modoPrivacidadActivo ? "$ ••••" : `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
                     esTotal: false
                 },
                 {
                     label: "Pago Recargo Nocturno 25% ($)",
                     valA: resA.pagoNoct,
                     valB: resB.pagoNoct,
-                    fmt: (v) => `$${v.toFixed(2)}`,
-                    fmtDiff: (d) => `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
+                    esDinero: true,
+                    fmt: (v) => fmtDinero(v),
+                    fmtDiff: (d) => modoPrivacidadActivo ? "$ ••••" : `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
                     esTotal: false
                 },
                 {
                     label: "TOTAL HORAS EXTRAS",
                     valA: resA.totalHoras,
                     valB: resB.totalHoras,
+                    esDinero: false,
                     fmt: (v) => `${horasDecimalAHHMM(v)} hrs`,
                     fmtDiff: (d) => `${horasDecimalAHHMM(d)} hrs`,
                     esTotal: true
@@ -2802,8 +3174,9 @@
                     label: "TOTAL A PAGAR EXTRAS ($)",
                     valA: resA.totalDinero,
                     valB: resB.totalDinero,
-                    fmt: (v) => `$${v.toFixed(2)}`,
-                    fmtDiff: (d) => `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
+                    esDinero: true,
+                    fmt: (v) => fmtDinero(v),
+                    fmtDiff: (d) => modoPrivacidadActivo ? "$ ••••" : `${d >= 0 ? "+" : "-"}$${Math.abs(d).toFixed(2)}`,
                     esTotal: true
                 }
             ];
@@ -2820,7 +3193,7 @@
                 }
 
                 const claseVar = diff > 0.0001 ? "var-positiva" : (diff < -0.0001 ? "var-negativa" : "var-neutra");
-                const prefijoHoras = (!f.fmtDiff.toString().includes("$") && diff > 0.0001) ? "+" : "";
+                const prefijoHoras = (!f.esDinero && diff > 0.0001) ? "+" : "";
 
                 return `
                     <tr class="${f.esTotal ? 'fila-total-comp' : ''}">
@@ -2844,8 +3217,8 @@
             document.getElementById('kpiNombreUsuario').innerText = nombreActivo || "Usuario";
             document.getElementById('kpiCuentaUsuario').innerText = usuarioActivo || "-";
             document.getElementById('kpiPeriodoTexto').innerText = `${NOMBRES_MESES[mesIdx]} ${anio}`;
-            document.getElementById('kpiSueldoBase').innerText = `$${sueldoBase.toFixed(2)}`;
-            document.getElementById('kpiValorHoraNormal').innerText = `$${valorHoraNormal.toFixed(2)} / hr`;
+            document.getElementById('kpiSueldoBase').innerText = fmtDinero(sueldoBase);
+            document.getElementById('kpiValorHoraNormal').innerText = modoPrivacidadActivo ? "$ •••• / hr" : `$${valorHoraNormal.toFixed(2)} / hr`;
 
             let sumaH50 = 0, sumaH100 = 0, sumaPago50 = 0, sumaPago100 = 0;
             filasPlanillaData.forEach(f => {
@@ -2871,15 +3244,15 @@
             const totalDinero = sumaPago50 + sumaPago100 + pagoNocturno;
             const totalHoras = sumaH50 + sumaH100 + horasNocturnas;
 
-            document.getElementById('kpiDinero50').innerText = `$${sumaPago50.toFixed(2)}`;
+            document.getElementById('kpiDinero50').innerText = fmtDinero(sumaPago50);
             document.getElementById('kpiHoras50').innerText = `${horasDecimalAHHMM(sumaH50)} hrs`;
 
-            document.getElementById('kpiDinero100').innerText = `$${sumaPago100.toFixed(2)}`;
+            document.getElementById('kpiDinero100').innerText = fmtDinero(sumaPago100);
             document.getElementById('kpiHoras100').innerText = `${horasDecimalAHHMM(sumaH100)} hrs`;
 
-            document.getElementById('kpiDineroNocturno').innerText = `$${pagoNocturno.toFixed(2)}`;
+            document.getElementById('kpiDineroNocturno').innerText = fmtDinero(pagoNocturno);
 
-            document.getElementById('kpiDineroTotalGeneral').innerText = `$${totalDinero.toFixed(2)}`;
+            document.getElementById('kpiDineroTotalGeneral').innerText = fmtDinero(totalDinero);
             document.getElementById('kpiHorasTotalesGeneral').innerText = `${horasDecimalAHHMM(totalHoras)} hrs`;
 
             let pct50 = 0, pct100 = 0, pctNoct = 0;
@@ -2887,7 +3260,7 @@
                 pct50 = Math.round((sumaPago50 / totalDinero) * 100);
                 pct100 = Math.round((sumaPago100 / totalDinero) * 100);
                 pctNoct = Math.max(0, 100 - pct50 - pct100);
-                document.getElementById('kpiPorcentajeDominante').innerText = `Total acumulado: $${totalDinero.toFixed(2)}`;
+                document.getElementById('kpiPorcentajeDominante').innerText = `Total acumulado: ${fmtDinero(totalDinero)}`;
             } else {
                 document.getElementById('kpiPorcentajeDominante').innerText = "Sin horas registradas en este periodo";
             }
@@ -2901,6 +3274,7 @@
             document.getElementById('kpiPctNoct').innerText = `${pctNoct}%`;
 
             actualizarComparativoDosMeses();
+            dibujarGraficoTendenciaAnual();
         }
 
         function generarPlanillaMes() {
@@ -3064,6 +3438,21 @@
                 localStorage.setItem(claveGuardado, JSON.stringify(estadoParaGuardar));
             }
 
+            const totalHorasExtras = sumaH50 + sumaH100;
+            const limiteInp = document.getElementById("limiteHorasPeriodo");
+            const limiteHoras = Math.max(0, parseFloat(limiteInp ? limiteInp.value : 40) || 0);
+            const bannerAlerta = document.getElementById("alertaHorasBanner");
+            const textoAlerta = document.getElementById("alertaHorasTexto");
+
+            if (bannerAlerta && textoAlerta) {
+                if (limiteHoras > 0 && totalHorasExtras > limiteHoras) {
+                    textoAlerta.innerText = `⚠️ Límite superado: llevas ${horasDecimalAHHMM(totalHorasExtras)} hrs extras (límite: ${limiteHoras} hrs).`;
+                    bannerAlerta.classList.add("visible");
+                } else {
+                    bannerAlerta.classList.remove("visible");
+                }
+            }
+
             document.getElementById('piePlanillaExcel').innerHTML = `
                 <tr>
                     <td colspan="3" style="border:none;"></td>
@@ -3075,7 +3464,7 @@
                 <tr>
                     <td colspan="3" style="border:none;"></td>
                     <td colspan="2" class="celda-subtotal-label">TOTAL</td>
-                    <td colspan="2" class="celda-total-val">${horasDecimalAHHMM(sumaH50 + sumaH100)}</td>
+                    <td colspan="2" class="celda-total-val">${horasDecimalAHHMM(totalHorasExtras)}</td>
                     <td style="border:none;"></td>
                 </tr>
             `;
@@ -3084,9 +3473,9 @@
             const elPago100 = document.getElementById('resumenPago100');
             const elPagoTotal = document.getElementById('resumenPagoTotal');
 
-            elPago50.innerText = `$${sumaPago50.toFixed(2)}`;
-            elPago100.innerText = `$${sumaPago100.toFixed(2)}`;
-            elPagoTotal.innerText = `$${(sumaPago50 + sumaPago100).toFixed(2)}`;
+            elPago50.innerText = fmtDinero(sumaPago50);
+            elPago100.innerText = fmtDinero(sumaPago100);
+            elPagoTotal.innerText = fmtDinero(sumaPago50 + sumaPago100);
 
             [elPago50, elPago100, elPagoTotal].forEach(el => {
                 el.classList.remove("animar-pulso");
@@ -3162,9 +3551,9 @@
             const elEgr = document.getElementById('rolTotalEgreso');
             const elNet = document.getElementById('rolNetoRecibir');
 
-            elIng.innerText = totalIngreso.toFixed(2);
-            elEgr.innerText = totalEgreso.toFixed(2);
-            elNet.innerText = netoRecibir.toFixed(2);
+            elIng.innerText = modoPrivacidadActivo ? "••••" : totalIngreso.toFixed(2);
+            elEgr.innerText = modoPrivacidadActivo ? "••••" : totalEgreso.toFixed(2);
+            elNet.innerText = modoPrivacidadActivo ? "••••" : netoRecibir.toFixed(2);
 
             [elIng, elEgr, elNet].forEach(el => {
                 el.classList.remove("animar-pulso");
@@ -3186,7 +3575,7 @@
                 localStorage.setItem(`ingresosAnuales_${usuarioActivo}_${anio}`, JSON.stringify(ingresosAnuales));
             }
 
-            document.getElementById('ultimoNetoExtraido').innerText = `$${neto.toFixed(2)}`;
+            document.getElementById('ultimoNetoExtraido').innerText = fmtDinero(neto);
             document.getElementById('qfmPercibidoF').value = neto.toFixed(2);
             cambiarMenu('BENEFICIOS');
             recalcularControlQFM();
@@ -3345,22 +3734,22 @@
             const valorRealF = percibidoF - deudaF;
             const totalAPercibir = valorRealQ + valorRealF;
 
-            document.getElementById('qfmDeudaTotalQ').innerText = `$ ${deudaQ.toFixed(2)}`;
-            document.getElementById('qfmDeudaTotalF').innerText = `$ ${deudaF.toFixed(2)}`;
+            document.getElementById('qfmDeudaTotalQ').innerText = fmtDinero(deudaQ, true);
+            document.getElementById('qfmDeudaTotalF').innerText = fmtDinero(deudaF, true);
 
             const elRealQ = document.getElementById('qfmValorRealQ');
             const elRealF = document.getElementById('qfmValorRealF');
             const cajaRealQ = document.getElementById('cajaRealQ');
             const cajaRealF = document.getElementById('cajaRealF');
 
-            elRealQ.innerText = `$ ${valorRealQ.toFixed(2)}`;
-            elRealF.innerText = `$ ${valorRealF.toFixed(2)}`;
+            elRealQ.innerText = fmtDinero(valorRealQ, true);
+            elRealF.innerText = fmtDinero(valorRealF, true);
 
             cajaRealQ.classList.toggle("negativo", valorRealQ < 0);
             cajaRealF.classList.toggle("negativo", valorRealF < 0);
 
             const elTotal = document.getElementById('qfmTotalAPercibir');
-            elTotal.innerText = `$ ${totalAPercibir.toFixed(2)}`;
+            elTotal.innerText = fmtDinero(totalAPercibir, true);
             elTotal.classList.remove("animar-pulso");
             void elTotal.offsetWidth;
             elTotal.classList.add("animar-pulso");
@@ -3377,7 +3766,92 @@
                 filas: filasQFMData
             }));
 
-            alert("✅ Control de Quincena y Fin de Mes guardado.");
+            guardarPrestamos(true);
+            alert("✅ Control de Quincena, Fin de Mes y Préstamos guardados.");
+        }
+
+        /* PRÉSTAMOS / CUOTAS RESTANTES */
+        function cargarPrestamos() {
+            if (!usuarioActivo) return;
+            const guardado = JSON.parse(localStorage.getItem(`prestamos_${usuarioActivo}`));
+            prestamosData = Array.isArray(guardado) ? guardado : [
+                { detalle: "Crédito / Cuota", valorCuota: 0.00, totalCuotas: 12, cuotasPagadas: 0 }
+            ];
+            renderizarPrestamos();
+        }
+
+        function guardarPrestamos(silencioso = true) {
+            if (!usuarioActivo) return;
+            localStorage.setItem(`prestamos_${usuarioActivo}`, JSON.stringify(prestamosData));
+            if (!silencioso) alert("✅ Préstamos guardados.");
+        }
+
+        function agregarFilaPrestamo() {
+            prestamosData.push({ detalle: "", valorCuota: 0.00, totalCuotas: 6, cuotasPagadas: 0 });
+            renderizarPrestamos();
+            guardarPrestamos(true);
+        }
+
+        function quitarFilaPrestamo(idx) {
+            prestamosData.splice(idx, 1);
+            renderizarPrestamos();
+            guardarPrestamos(true);
+        }
+
+        function actualizarPrestamo(idx, campo, valor) {
+            if (!prestamosData[idx]) return;
+            if (campo === "detalle") {
+                prestamosData[idx].detalle = valor;
+            } else if (campo === "valorCuota") {
+                prestamosData[idx].valorCuota = Math.max(0, parseFloat(valor) || 0);
+            } else if (campo === "totalCuotas") {
+                prestamosData[idx].totalCuotas = Math.max(1, parseInt(valor, 10) || 1);
+            } else if (campo === "cuotasPagadas") {
+                prestamosData[idx].cuotasPagadas = Math.max(0, parseInt(valor, 10) || 0);
+            }
+            renderizarPrestamos();
+            guardarPrestamos(true);
+        }
+
+        function renderizarPrestamos() {
+            const tbody = document.getElementById("cuerpoPrestamos");
+            const tfoot = document.getElementById("piePrestamos");
+            if (!tbody || !tfoot) return;
+
+            let saldoTotal = 0;
+            let cuotasRestantesTotal = 0;
+
+            tbody.innerHTML = prestamosData.map((p, idx) => {
+                const valorCuota = parseFloat(p.valorCuota) || 0;
+                const totalCuotas = Math.max(1, parseInt(p.totalCuotas, 10) || 1);
+                const pagadas = Math.min(totalCuotas, Math.max(0, parseInt(p.cuotasPagadas, 10) || 0));
+                const restantes = Math.max(0, totalCuotas - pagadas);
+                const saldo = restantes * valorCuota;
+
+                saldoTotal += saldo;
+                cuotasRestantesTotal += restantes;
+
+                return `
+                    <tr>
+                        <td><input type="text" class="input-prestamo-celda" value="${(p.detalle || "").replace(/"/g, "&quot;")}" placeholder="Ej. Banco / Equipo" oninput="actualizarPrestamo(${idx}, 'detalle', this.value)"></td>
+                        <td><input type="number" step="0.01" class="input-prestamo-celda" style="text-align:right;" value="${valorCuota.toFixed(2)}" oninput="actualizarPrestamo(${idx}, 'valorCuota', this.value)"></td>
+                        <td><input type="number" min="1" class="input-prestamo-celda" style="text-align:center;" value="${totalCuotas}" oninput="actualizarPrestamo(${idx}, 'totalCuotas', this.value)"></td>
+                        <td><input type="number" min="0" class="input-prestamo-celda" style="text-align:center;" value="${pagadas}" oninput="actualizarPrestamo(${idx}, 'cuotasPagadas', this.value)"></td>
+                        <td style="font-weight:800; color:#1e40af;">${restantes}</td>
+                        <td style="font-weight:800; color:#b91c1c;">${fmtDinero(saldo)}</td>
+                        <td><button type="button" class="btn-limpiar-fila" onclick="quitarFilaPrestamo(${idx})">✕</button></td>
+                    </tr>
+                `;
+            }).join("");
+
+            tfoot.innerHTML = `
+                <tr style="background:#f1f5f9; font-weight:800;">
+                    <td colspan="4" style="text-align:right;">TOTAL PENDIENTE:</td>
+                    <td style="color:#1e40af;">${cuotasRestantesTotal} cuotas</td>
+                    <td style="color:#b91c1c;">${fmtDinero(saldoTotal)}</td>
+                    <td></td>
+                </tr>
+            `;
         }
 
         function obtenerIngresosAnuales(anio) {
@@ -3412,7 +3886,7 @@
                         <td>
                             $ <input type="number" step="0.01" class="input-monto-tabla" value="${ingMes.toFixed(2)}" oninput="actualizarIngresoMes(${idx}, this.value)">
                         </td>
-                        <td style="font-weight:700; color:#1e40af;">$ ${dec13Mes.toFixed(2)}</td>
+                        <td style="font-weight:700; color:#1e40af;">${fmtDinero(dec13Mes, true)}</td>
                     </tr>
                 `;
             });
@@ -3420,12 +3894,12 @@
             tfoot.innerHTML = `
                 <tr style="background:#f1f5f9; font-weight:800;">
                     <td style="text-align:right;">TOTAL ACUMULADO:</td>
-                    <td>$ ${totalIngresosAnio.toFixed(2)}</td>
-                    <td style="color:#065f46; font-size:14px;">$ ${totalDecimoTercero.toFixed(2)}</td>
+                    <td>${fmtDinero(totalIngresosAnio, true)}</td>
+                    <td style="color:#065f46; font-size:14px;">${fmtDinero(totalDecimoTercero, true)}</td>
                 </tr>
             `;
 
-            document.getElementById('resumenDecimoTercero').innerText = `$${totalDecimoTercero.toFixed(2)}`;
+            document.getElementById('resumenDecimoTercero').innerText = fmtDinero(totalDecimoTercero);
         }
 
         function actualizarIngresoMes(mesIdx, valor) {
@@ -3444,10 +3918,10 @@
             const dec14 = parseFloat(document.getElementById('decimoCuartoInput').value) || 0;
             const util = parseFloat(document.getElementById('utilidadesInput').value) || 0;
 
-            document.getElementById('resumenDecimoTercero').innerText = `$${dec13.toFixed(2)}`;
-            document.getElementById('resumenDecimoCuarto').innerText = `$${dec14.toFixed(2)}`;
-            document.getElementById('resumenUtilidades').innerText = `$${util.toFixed(2)}`;
-            document.getElementById('resumenTotalBeneficios').innerText = `$${(dec13 + dec14 + util).toFixed(2)}`;
+            document.getElementById('resumenDecimoTercero').innerText = fmtDinero(dec13);
+            document.getElementById('resumenDecimoCuarto').innerText = fmtDinero(dec14);
+            document.getElementById('resumenUtilidades').innerText = fmtDinero(util);
+            document.getElementById('resumenTotalBeneficios').innerText = fmtDinero(dec13 + dec14 + util);
         }
 
         function guardarBeneficiosAnuales() {
@@ -3466,7 +3940,8 @@
                 filas: filasQFMData
             }));
 
-            alert("✅ Beneficios sociales y control Quincena / Fin de Mes guardados.");
+            guardarPrestamos(true);
+            alert("✅ Beneficios sociales, préstamos y control Quincena / Fin de Mes guardados.");
         }
 
         function cargarBeneficiosAnuales() {
@@ -3478,7 +3953,7 @@
                 document.getElementById('utilidadesInput').value = extra.utilidades || "0.00";
             }
             const ultimoNeto = parseFloat(localStorage.getItem(`ultimoNeto_${usuarioActivo}_${anio}`)) || 0;
-            document.getElementById('ultimoNetoExtraido').innerText = `$${ultimoNeto.toFixed(2)}`;
+            document.getElementById('ultimoNetoExtraido').innerText = fmtDinero(ultimoNeto);
             renderizarTablaDecimoTercero();
             recalcularBeneficiosExtra();
         }
