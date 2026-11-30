@@ -439,7 +439,7 @@
         }
 
         .contenedor-ancho {
-            max-width: 1080px;
+            max-width: 1040px;
         }
 
         h2 {
@@ -574,7 +574,7 @@
             padding: 10px 16px;
             border-radius: 12px;
             width: 100%;
-            max-width: 1080px;
+            max-width: 1040px;
             backdrop-filter: blur(8px);
         }
 
@@ -1727,13 +1727,13 @@
             border-collapse: collapse;
             font-size: 13px;
             background: #ffffff;
-            min-width: 820px;
+            min-width: 680px;
         }
 
         .tabla-prestamos th {
             background-color: #1e293b;
             color: #ffffff;
-            padding: 8px 6px;
+            padding: 8px;
             border: 1px solid #334155;
             font-size: 11px;
             text-transform: uppercase;
@@ -1761,7 +1761,7 @@
             border-collapse: collapse;
             font-size: 13px;
             background: #ffffff;
-            min-width: 520px;
+            min-width: 660px;
         }
 
         .tabla-beneficios th {
@@ -2531,12 +2531,17 @@
                 </div>
 
                 <h3>HISTORIAL MENSUAL DE INGRESOS (CÁLCULO DÉCIMO TERCERO)</h3>
+                <div class="barra-herramientas-rol">
+                    <button type="button" class="btn-mini" onclick="cargarIngresosDesdeRolActual()">🔄 Tomar Ingreso del Rol para el Mes Activo</button>
+                </div>
                 <div class="tabla-contenedor">
                     <table class="tabla-beneficios" id="tablaDecimoTercero">
                         <thead>
                             <tr>
                                 <th>MES</th>
                                 <th>TOTAL INGRESOS DEL MES ($)</th>
+                                <th>COMPARATIVA ROL ($)</th>
+                                <th>DIFERENCIA (ROL - HIST.)</th>
                                 <th>DÉCIMO TERCERO DEL MES (÷ 12)</th>
                             </tr>
                         </thead>
@@ -2599,12 +2604,10 @@
                             <tr>
                                 <th>DETALLE / ACREEDOR</th>
                                 <th>VALOR CUOTA ($)</th>
-                                <th>EN ROL ($)</th>
                                 <th>TOTAL CUOTAS</th>
                                 <th>CUOTAS PAGADAS</th>
                                 <th>CUOTAS RESTANTES</th>
                                 <th>SALDO PENDIENTE ($)</th>
-                                <th>ENTREGADO ROL ($)</th>
                                 <th>QUITAR</th>
                             </tr>
                         </thead>
@@ -3548,7 +3551,7 @@
             recalcularRol();
         }
 
-        function recalcularRol() {
+        function obtenerTotalIngresoRolActual() {
             const sueldo = parseFloat(document.getElementById('rolSueldo').value) || 0;
             const valH50 = parseFloat(document.getElementById('rolValH50').value) || 0;
             const valH100 = parseFloat(document.getElementById('rolValH100').value) || 0;
@@ -3556,8 +3559,11 @@
             const bonoResp = parseFloat(document.getElementById('rolBonoResp').value) || 0;
             const bonoLunch = parseFloat(document.getElementById('rolBonoLunch').value) || 0;
             const bonoMov = parseFloat(document.getElementById('rolBonoMov').value) || 0;
+            return sueldo + valH50 + valH100 + fondoRes + bonoResp + bonoLunch + bonoMov;
+        }
 
-            const totalIngreso = sueldo + valH50 + valH100 + fondoRes + bonoResp + bonoLunch + bonoMov;
+        function recalcularRol() {
+            const totalIngreso = obtenerTotalIngresoRolActual();
 
             const iess = parseFloat(document.getElementById('rolIess').value) || 0;
             const anticipo = parseFloat(document.getElementById('rolAnticipo').value) || 0;
@@ -3575,6 +3581,14 @@
             elEgr.innerText = modoPrivacidadActivo ? "••••" : totalEgreso.toFixed(2);
             elNet.innerText = modoPrivacidadActivo ? "••••" : netoRecibir.toFixed(2);
 
+            if (usuarioActivo) {
+                const mesIdx = parseInt(document.getElementById('selectorMes').value, 10);
+                const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
+                const rolMeses = obtenerRolMensual(anio);
+                rolMeses[mesIdx] = totalIngreso;
+                localStorage.setItem(`rolMensual_${usuarioActivo}_${anio}`, JSON.stringify(rolMeses));
+            }
+
             [elIng, elEgr, elNet].forEach(el => {
                 el.classList.remove("animar-pulso");
                 void el.offsetWidth;
@@ -3584,15 +3598,21 @@
 
         function extraerNetoABeneficios() {
             const neto = parseFloat(document.getElementById('rolNetoRecibir').innerText) || 0;
-            const totalIngreso = parseFloat(document.getElementById('rolTotalIngreso').innerText) || 0;
+            const totalIngreso = obtenerTotalIngresoRolActual();
             const mesIdx = parseInt(document.getElementById('selectorMes').value, 10);
             const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
 
             if (usuarioActivo) {
                 localStorage.setItem(`ultimoNeto_${usuarioActivo}_${anio}`, neto.toFixed(2));
+                const rolMeses = obtenerRolMensual(anio);
+                rolMeses[mesIdx] = totalIngreso;
+                localStorage.setItem(`rolMensual_${usuarioActivo}_${anio}`, JSON.stringify(rolMeses));
+
                 const ingresosAnuales = obtenerIngresosAnuales(anio);
-                ingresosAnuales[mesIdx] = totalIngreso;
-                localStorage.setItem(`ingresosAnuales_${usuarioActivo}_${anio}`, JSON.stringify(ingresosAnuales));
+                if (!ingresosAnuales[mesIdx]) {
+                    ingresosAnuales[mesIdx] = totalIngreso;
+                    localStorage.setItem(`ingresosAnuales_${usuarioActivo}_${anio}`, JSON.stringify(ingresosAnuales));
+                }
             }
 
             document.getElementById('ultimoNetoExtraido').innerText = fmtDinero(neto);
@@ -3620,11 +3640,12 @@
 
             const mesIdx = parseInt(document.getElementById('selectorMes').value, 10);
             const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
-            const ingresosAnuales = obtenerIngresosAnuales(anio);
-            ingresosAnuales[mesIdx] = parseFloat(document.getElementById('rolTotalIngreso').innerText) || 0;
-            localStorage.setItem(`ingresosAnuales_${usuarioActivo}_${anio}`, JSON.stringify(ingresosAnuales));
+            const totalIngreso = obtenerTotalIngresoRolActual();
+            const rolMeses = obtenerRolMensual(anio);
+            rolMeses[mesIdx] = totalIngreso;
+            localStorage.setItem(`rolMensual_${usuarioActivo}_${anio}`, JSON.stringify(rolMeses));
 
-            alert("✅ Configuración del Rol guardada y total de ingresos sincronizado con el mes.");
+            alert("✅ Configuración del Rol guardada y comparativa mensual actualizada.");
         }
 
         function cargarDatosRolGuardados() {
@@ -3790,32 +3811,12 @@
             alert("✅ Control de Quincena y Fin de Mes guardado.");
         }
 
-        function normalizarPrestamo(p) {
-            const valorCuota = Math.max(0, parseFloat(String(p.valorCuota ?? 0).replace(",", ".")) || 0);
-            const enRol = Math.max(0, parseFloat(String(p.enRol ?? 0).replace(",", ".")) || 0);
-            const totalCuotas = Math.max(1, parseInt(p.totalCuotas, 10) || 1);
-            const cuotasPagadas = Math.min(totalCuotas, Math.max(0, parseInt(p.cuotasPagadas, 10) || 0));
-
-            return {
-                detalle: p.detalle || "",
-                valorCuota,
-                valorCuotaRaw: p.valorCuotaRaw !== undefined ? String(p.valorCuotaRaw) : valorCuota.toFixed(2),
-                enRol,
-                enRolRaw: p.enRolRaw !== undefined ? String(p.enRolRaw) : enRol.toFixed(2),
-                totalCuotas,
-                totalCuotasRaw: p.totalCuotasRaw !== undefined ? String(p.totalCuotasRaw) : String(totalCuotas),
-                cuotasPagadas,
-                cuotasPagadasRaw: p.cuotasPagadasRaw !== undefined ? String(p.cuotasPagadasRaw) : String(cuotasPagadas)
-            };
-        }
-
         function cargarPrestamos() {
             if (!usuarioActivo) return;
             const guardado = JSON.parse(localStorage.getItem(`prestamos_${usuarioActivo}`));
-            const base = Array.isArray(guardado) && guardado.length
-                ? guardado
-                : [{ detalle: "Crédito / Cuota", valorCuota: 0.00, enRol: 0.00, totalCuotas: 12, cuotasPagadas: 0 }];
-            prestamosData = base.map(normalizarPrestamo);
+            prestamosData = Array.isArray(guardado) ? guardado : [
+                { detalle: "Crédito / Cuota", valorCuota: 0.00, totalCuotas: 12, cuotasPagadas: 0 }
+            ];
             renderizarPrestamos();
         }
 
@@ -3826,13 +3827,7 @@
         }
 
         function agregarFilaPrestamo() {
-            prestamosData.push(normalizarPrestamo({
-                detalle: "",
-                valorCuota: 0.00,
-                enRol: 0.00,
-                totalCuotas: 6,
-                cuotasPagadas: 0
-            }));
+            prestamosData.push({ detalle: "", valorCuota: 0.00, totalCuotas: 6, cuotasPagadas: 0 });
             renderizarPrestamos();
             guardarPrestamos(true);
         }
@@ -3843,98 +3838,72 @@
             guardarPrestamos(true);
         }
 
-        function recalcularTotalesPrestamos() {
-            const tfoot = document.getElementById("piePrestamos");
-            if (!tfoot) return;
+        function calcularMetricasPrestamo(p) {
+            const valorCuota = Math.max(0, parseFloat(p.valorCuota) || 0);
+            const totalCuotas = Math.max(0, parseInt(p.totalCuotas, 10) || 0);
+            const pagadas = Math.max(0, parseInt(p.cuotasPagadas, 10) || 0);
+            const restantes = Math.max(0, totalCuotas - pagadas);
+            const saldo = restantes * valorCuota;
+            return { valorCuota, totalCuotas, pagadas, restantes, saldo };
+        }
 
-            let saldoCalculadoTotal = 0;
-            let entregadoRolTotal = 0;
+        function actualizarTotalesPrestamosDOM() {
+            let saldoTotal = 0;
             let cuotasRestantesTotal = 0;
 
             prestamosData.forEach((p, idx) => {
-                const valorCuota = Math.max(0, parseFloat(String(p.valorCuota ?? 0).replace(",", ".")) || 0);
-                const enRol = Math.max(0, parseFloat(String(p.enRol ?? 0).replace(",", ".")) || 0);
-                const totalCuotas = Math.max(1, parseInt(p.totalCuotas, 10) || 1);
-                const pagadas = Math.min(totalCuotas, Math.max(0, parseInt(p.cuotasPagadas, 10) || 0));
-                const restantes = Math.max(0, totalCuotas - pagadas);
+                const m = calcularMetricasPrestamo(p);
+                saldoTotal += m.saldo;
+                cuotasRestantesTotal += m.restantes;
 
-                const saldoCalculado = restantes * valorCuota;
-                const entregadoPorRol = pagadas * enRol;
-
-                saldoCalculadoTotal += saldoCalculado;
-                entregadoRolTotal += entregadoPorRol;
-                cuotasRestantesTotal += restantes;
-
-                const celdaRest = document.getElementById(`prestRest_${idx}`);
-                const celdaSaldo = document.getElementById(`prestSaldo_${idx}`);
-                const celdaRolEnt = document.getElementById(`prestRolEnt_${idx}`);
-
-                if (celdaRest) celdaRest.innerText = restantes;
-                if (celdaSaldo) celdaSaldo.innerText = fmtDinero(saldoCalculado);
-                if (celdaRolEnt) celdaRolEnt.innerText = fmtDinero(entregadoPorRol);
+                const celdaRest = document.getElementById(`prestamoRestantes_${idx}`);
+                const celdaSaldo = document.getElementById(`prestamoSaldo_${idx}`);
+                if (celdaRest) celdaRest.innerText = m.restantes;
+                if (celdaSaldo) celdaSaldo.innerText = fmtDinero(m.saldo);
             });
 
-            tfoot.innerHTML = `
-                <tr style="background:#f1f5f9; font-weight:800;">
-                    <td colspan="5" style="text-align:right;">TOTALES:</td>
-                    <td style="color:#1e40af;">${cuotasRestantesTotal} rest.</td>
-                    <td style="color:#b91c1c;">${fmtDinero(saldoCalculadoTotal)}</td>
-                    <td style="color:#065f46;">${fmtDinero(entregadoRolTotal)}</td>
-                    <td></td>
-                </tr>
-            `;
+            const tfoot = document.getElementById("piePrestamos");
+            if (tfoot) {
+                tfoot.innerHTML = `
+                    <tr style="background:#f1f5f9; font-weight:800;">
+                        <td colspan="4" style="text-align:right;">TOTAL PENDIENTE:</td>
+                        <td style="color:#1e40af;">${cuotasRestantesTotal} cuotas</td>
+                        <td style="color:#b91c1c;">${fmtDinero(saldoTotal)}</td>
+                        <td></td>
+                    </tr>
+                `;
+            }
         }
 
-        function actualizarPrestamo(idx, campo, valor, esBlur = false) {
-            const p = prestamosData[idx];
-            if (!p) return;
+        function actualizarPrestamo(idx, campo, valor, formatearCampo = false) {
+            if (!prestamosData[idx]) return;
 
             if (campo === "detalle") {
-                p.detalle = valor;
+                prestamosData[idx].detalle = valor;
             } else if (campo === "valorCuota") {
-                p.valorCuotaRaw = valor;
-                const num = parseFloat(String(valor).replace(",", "."));
-                p.valorCuota = Number.isNaN(num) ? 0 : Math.max(0, num);
-                if (esBlur) {
-                    p.valorCuotaRaw = p.valorCuota.toFixed(2);
-                    const el = document.getElementById(`prestValor_${idx}`);
-                    if (el) el.value = p.valorCuotaRaw;
-                }
-            } else if (campo === "enRol") {
-                p.enRolRaw = valor;
-                const num = parseFloat(String(valor).replace(",", "."));
-                p.enRol = Number.isNaN(num) ? 0 : Math.max(0, num);
-                if (esBlur) {
-                    p.enRolRaw = p.enRol.toFixed(2);
-                    const el = document.getElementById(`prestRol_${idx}`);
-                    if (el) el.value = p.enRolRaw;
+                const num = valor === "" ? 0 : Math.max(0, parseFloat(valor) || 0);
+                prestamosData[idx].valorCuota = num;
+                if (formatearCampo) {
+                    const inp = document.getElementById(`prestamoValor_${idx}`);
+                    if (inp) inp.value = num.toFixed(2);
                 }
             } else if (campo === "totalCuotas") {
-                p.totalCuotasRaw = valor;
-                const num = parseInt(valor, 10);
-                if (esBlur) {
-                    p.totalCuotas = Number.isNaN(num) ? 1 : Math.max(1, num);
-                    p.totalCuotasRaw = String(p.totalCuotas);
-                    const el = document.getElementById(`prestTotal_${idx}`);
-                    if (el) el.value = p.totalCuotasRaw;
-                } else {
-                    p.totalCuotas = Number.isNaN(num) ? 0 : Math.max(0, num);
+                const num = valor === "" ? 0 : Math.max(0, parseInt(valor, 10) || 0);
+                prestamosData[idx].totalCuotas = num;
+                if (formatearCampo) {
+                    const inp = document.getElementById(`prestamoTotal_${idx}`);
+                    if (inp) inp.value = num;
                 }
             } else if (campo === "cuotasPagadas") {
-                p.cuotasPagadasRaw = valor;
-                const num = parseInt(valor, 10);
-                const maxCuotas = Math.max(1, parseInt(p.totalCuotas, 10) || 1);
-                if (esBlur) {
-                    p.cuotasPagadas = Number.isNaN(num) ? 0 : Math.min(maxCuotas, Math.max(0, num));
-                    p.cuotasPagadasRaw = String(p.cuotasPagadas);
-                    const el = document.getElementById(`prestPagadas_${idx}`);
-                    if (el) el.value = p.cuotasPagadasRaw;
-                } else {
-                    p.cuotasPagadas = Number.isNaN(num) ? 0 : Math.max(0, num);
+                const num = valor === "" ? 0 : Math.max(0, parseInt(valor, 10) || 0);
+                prestamosData[idx].cuotasPagadas = num;
+                if (formatearCampo) {
+                    const inp = document.getElementById(`prestamoPagadas_${idx}`);
+                    if (inp) inp.value = num;
                 }
             }
 
-            recalcularTotalesPrestamos();
+            actualizarTotalesPrestamosDOM();
             guardarPrestamos(true);
         }
 
@@ -3943,35 +3912,25 @@
             if (!tbody) return;
 
             tbody.innerHTML = prestamosData.map((p, idx) => {
-                const valorCuota = parseFloat(p.valorCuota) || 0;
-                const enRol = parseFloat(p.enRol) || 0;
-                const totalCuotas = Math.max(1, parseInt(p.totalCuotas, 10) || 1);
-                const pagadas = Math.min(totalCuotas, Math.max(0, parseInt(p.cuotasPagadas, 10) || 0));
-                const restantes = Math.max(0, totalCuotas - pagadas);
-                const saldoCalculado = restantes * valorCuota;
-                const entregadoPorRol = pagadas * enRol;
-
-                const valRaw = p.valorCuotaRaw !== undefined ? p.valorCuotaRaw : valorCuota.toFixed(2);
-                const rolRaw = p.enRolRaw !== undefined ? p.enRolRaw : enRol.toFixed(2);
-                const totRaw = p.totalCuotasRaw !== undefined ? p.totalCuotasRaw : String(totalCuotas);
-                const pagRaw = p.cuotasPagadasRaw !== undefined ? p.cuotasPagadasRaw : String(pagadas);
+                const m = calcularMetricasPrestamo(p);
+                const valCuotaStr = p.valorCuota === "" ? "" : m.valorCuota.toFixed(2);
+                const totCuotasStr = p.totalCuotas === "" ? "" : m.totalCuotas;
+                const pagadasStr = p.cuotasPagadas === "" ? "" : m.pagadas;
 
                 return `
                     <tr>
-                        <td><input type="text" class="input-prestamo-celda" value="${(p.detalle || "").replace(/"/g, "&quot;")}" placeholder="Ej. Banco / Equipo" oninput="actualizarPrestamo(${idx}, 'detalle', this.value)"></td>
-                        <td><input type="text" inputmode="decimal" id="prestValor_${idx}" class="input-prestamo-celda" style="text-align:right;" value="${valRaw}" oninput="actualizarPrestamo(${idx}, 'valorCuota', this.value, false)" onblur="actualizarPrestamo(${idx}, 'valorCuota', this.value, true)"></td>
-                        <td><input type="text" inputmode="decimal" id="prestRol_${idx}" class="input-prestamo-celda" style="text-align:right; background:#eef2ff;" value="${rolRaw}" oninput="actualizarPrestamo(${idx}, 'enRol', this.value, false)" onblur="actualizarPrestamo(${idx}, 'enRol', this.value, true)"></td>
-                        <td><input type="text" inputmode="numeric" id="prestTotal_${idx}" class="input-prestamo-celda" style="text-align:center;" value="${totRaw}" oninput="actualizarPrestamo(${idx}, 'totalCuotas', this.value, false)" onblur="actualizarPrestamo(${idx}, 'totalCuotas', this.value, true)"></td>
-                        <td><input type="text" inputmode="numeric" id="prestPagadas_${idx}" class="input-prestamo-celda" style="text-align:center;" value="${pagRaw}" oninput="actualizarPrestamo(${idx}, 'cuotasPagadas', this.value, false)" onblur="actualizarPrestamo(${idx}, 'cuotasPagadas', this.value, true)"></td>
-                        <td id="prestRest_${idx}" style="font-weight:800; color:#1e40af;">${restantes}</td>
-                        <td id="prestSaldo_${idx}" style="font-weight:800; color:#b91c1c;">${fmtDinero(saldoCalculado)}</td>
-                        <td id="prestRolEnt_${idx}" style="font-weight:800; color:#065f46;">${fmtDinero(entregadoPorRol)}</td>
+                        <td><input type="text" id="prestamoDetalle_${idx}" class="input-prestamo-celda" value="${(p.detalle || "").replace(/"/g, "&quot;")}" placeholder="Ej. Banco / Equipo" oninput="actualizarPrestamo(${idx}, 'detalle', this.value, false)"></td>
+                        <td><input type="number" step="0.01" min="0" id="prestamoValor_${idx}" class="input-prestamo-celda" style="text-align:right;" value="${valCuotaStr}" oninput="actualizarPrestamo(${idx}, 'valorCuota', this.value, false)" onchange="actualizarPrestamo(${idx}, 'valorCuota', this.value, true)"></td>
+                        <td><input type="number" min="0" id="prestamoTotal_${idx}" class="input-prestamo-celda" style="text-align:center;" value="${totCuotasStr}" oninput="actualizarPrestamo(${idx}, 'totalCuotas', this.value, false)" onchange="actualizarPrestamo(${idx}, 'totalCuotas', this.value, true)"></td>
+                        <td><input type="number" min="0" id="prestamoPagadas_${idx}" class="input-prestamo-celda" style="text-align:center;" value="${pagadasStr}" oninput="actualizarPrestamo(${idx}, 'cuotasPagadas', this.value, false)" onchange="actualizarPrestamo(${idx}, 'cuotasPagadas', this.value, true)"></td>
+                        <td id="prestamoRestantes_${idx}" style="font-weight:800; color:#1e40af;">${m.restantes}</td>
+                        <td id="prestamoSaldo_${idx}" style="font-weight:800; color:#b91c1c;">${fmtDinero(m.saldo)}</td>
                         <td><button type="button" class="btn-limpiar-fila" onclick="quitarFilaPrestamo(${idx})">✕</button></td>
                     </tr>
                 `;
             }).join("");
 
-            recalcularTotalesPrestamos();
+            actualizarTotalesPrestamosDOM();
         }
 
         function obtenerIngresosAnuales(anio) {
@@ -3982,23 +3941,60 @@
             return new Array(12).fill(0);
         }
 
+        function obtenerRolMensual(anio) {
+            const guardados = JSON.parse(localStorage.getItem(`rolMensual_${usuarioActivo}_${anio}`));
+            if (Array.isArray(guardados) && guardados.length === 12) {
+                return guardados.map(v => parseFloat(v) || 0);
+            }
+            return new Array(12).fill(0);
+        }
+
+        function cargarIngresosDesdeRolActual() {
+            if (!usuarioActivo) return;
+            const mesIdx = parseInt(document.getElementById('selectorMes').value, 10);
+            const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
+            const totalIngresoRol = obtenerTotalIngresoRolActual();
+
+            const rolMeses = obtenerRolMensual(anio);
+            rolMeses[mesIdx] = totalIngresoRol;
+            localStorage.setItem(`rolMensual_${usuarioActivo}_${anio}`, JSON.stringify(rolMeses));
+
+            const ingresos = obtenerIngresosAnuales(anio);
+            ingresos[mesIdx] = totalIngresoRol;
+            localStorage.setItem(`ingresosAnuales_${usuarioActivo}_${anio}`, JSON.stringify(ingresos));
+
+            renderizarTablaDecimoTercero();
+            recalcularBeneficiosExtra();
+        }
+
         function renderizarTablaDecimoTercero() {
             const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
             actualizarEtiquetaMesAnioBeneficios();
             const ingresos = obtenerIngresosAnuales(anio);
+            const rolMeses = obtenerRolMensual(anio);
             const tbody = document.getElementById('cuerpoDecimoTercero');
             const tfoot = document.getElementById('pieDecimoTercero');
             tbody.innerHTML = "";
             tfoot.innerHTML = "";
 
             let totalIngresosAnio = 0;
+            let totalRolAnio = 0;
             let totalDecimoTercero = 0;
 
             NOMBRES_MESES.forEach((nombreMes, idx) => {
                 const ingMes = ingresos[idx] || 0;
+                const rolMes = rolMeses[idx] || 0;
+                const diffMes = rolMes - ingMes;
                 const dec13Mes = ingMes / 12;
+
                 totalIngresosAnio += ingMes;
+                totalRolAnio += rolMes;
                 totalDecimoTercero += dec13Mes;
+
+                const claseDiff = Math.abs(diffMes) < 0.005 ? "var-neutra" : (diffMes > 0 ? "var-positiva" : "var-negativa");
+                const textoDiff = modoPrivacidadActivo
+                    ? "$ ••••"
+                    : `${diffMes >= 0 ? "+" : "-"}$${Math.abs(diffMes).toFixed(2)}`;
 
                 tbody.innerHTML += `
                     <tr>
@@ -4006,15 +4002,25 @@
                         <td>
                             $ <input type="number" step="0.01" class="input-monto-tabla" value="${ingMes.toFixed(2)}" oninput="actualizarIngresoMes(${idx}, this.value)">
                         </td>
+                        <td style="font-weight:700; color:#0f172a;">${fmtDinero(rolMes, true)}</td>
+                        <td class="${claseDiff}">${textoDiff}</td>
                         <td style="font-weight:700; color:#1e40af;">${fmtDinero(dec13Mes, true)}</td>
                     </tr>
                 `;
             });
 
+            const totalDiffAnio = totalRolAnio - totalIngresosAnio;
+            const claseTotalDiff = Math.abs(totalDiffAnio) < 0.005 ? "var-neutra" : (totalDiffAnio > 0 ? "var-positiva" : "var-negativa");
+            const textoTotalDiff = modoPrivacidadActivo
+                ? "$ ••••"
+                : `${totalDiffAnio >= 0 ? "+" : "-"}$${Math.abs(totalDiffAnio).toFixed(2)}`;
+
             tfoot.innerHTML = `
                 <tr style="background:#f1f5f9; font-weight:800;">
                     <td style="text-align:right;">TOTAL ACUMULADO:</td>
                     <td>${fmtDinero(totalIngresosAnio, true)}</td>
+                    <td>${fmtDinero(totalRolAnio, true)}</td>
+                    <td class="${claseTotalDiff}">${textoTotalDiff}</td>
                     <td style="color:#065f46; font-size:14px;">${fmtDinero(totalDecimoTercero, true)}</td>
                 </tr>
             `;
