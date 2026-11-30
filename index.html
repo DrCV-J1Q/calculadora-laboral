@@ -3967,21 +3967,26 @@
             recalcularBeneficiosExtra();
         }
 
-        function renderizarTablaDecimoTercero() {
-            const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
-            actualizarEtiquetaMesAnioBeneficios();
+        function formatearDiferenciaComparativa(diff) {
+            if (modoPrivacidadActivo) return "$ ••••";
+            const signo = diff > 0.0001 ? "+" : (diff < -0.0001 ? "-" : "");
+            return `${signo}$${Math.abs(diff).toFixed(2)}`;
+        }
+
+        function claseDiferenciaComparativa(diff) {
+            if (Math.abs(diff) < 0.005) return "var-neutra";
+            return diff > 0 ? "var-positiva" : "var-negativa";
+        }
+
+        function actualizarTotalesDecimoTerceroDOM(anio) {
             const ingresos = obtenerIngresosAnuales(anio);
             const rolMeses = obtenerRolMensual(anio);
-            const tbody = document.getElementById('cuerpoDecimoTercero');
-            const tfoot = document.getElementById('pieDecimoTercero');
-            tbody.innerHTML = "";
-            tfoot.innerHTML = "";
 
             let totalIngresosAnio = 0;
             let totalRolAnio = 0;
             let totalDecimoTercero = 0;
 
-            NOMBRES_MESES.forEach((nombreMes, idx) => {
+            NOMBRES_MESES.forEach((_, idx) => {
                 const ingMes = ingresos[idx] || 0;
                 const rolMes = rolMeses[idx] || 0;
                 const diffMes = rolMes - ingMes;
@@ -3991,50 +3996,96 @@
                 totalRolAnio += rolMes;
                 totalDecimoTercero += dec13Mes;
 
-                const claseDiff = Math.abs(diffMes) < 0.005 ? "var-neutra" : (diffMes > 0 ? "var-positiva" : "var-negativa");
-                const textoDiff = modoPrivacidadActivo
-                    ? "$ ••••"
-                    : `${diffMes >= 0 ? "+" : "-"}$${Math.abs(diffMes).toFixed(2)}`;
+                const celdaDiff = document.getElementById(`diffCompRol_${idx}`);
+                const celdaDec13 = document.getElementById(`dec13Mes_${idx}`);
+
+                if (celdaDiff) {
+                    celdaDiff.className = claseDiferenciaComparativa(diffMes);
+                    celdaDiff.innerText = formatearDiferenciaComparativa(diffMes);
+                }
+                if (celdaDec13) {
+                    celdaDec13.innerText = fmtDinero(dec13Mes, true);
+                }
+            });
+
+            const totalDiffAnio = totalRolAnio - totalIngresosAnio;
+            const tfoot = document.getElementById('pieDecimoTercero');
+            if (tfoot) {
+                tfoot.innerHTML = `
+                    <tr style="background:#f1f5f9; font-weight:800;">
+                        <td style="text-align:right;">TOTAL ACUMULADO:</td>
+                        <td>${fmtDinero(totalIngresosAnio, true)}</td>
+                        <td>${fmtDinero(totalRolAnio, true)}</td>
+                        <td class="${claseDiferenciaComparativa(totalDiffAnio)}">${formatearDiferenciaComparativa(totalDiffAnio)}</td>
+                        <td style="color:#065f46; font-size:14px;">${fmtDinero(totalDecimoTercero, true)}</td>
+                    </tr>
+                `;
+            }
+
+            document.getElementById('resumenDecimoTercero').innerText = fmtDinero(totalDecimoTercero);
+        }
+
+        function renderizarTablaDecimoTercero() {
+            const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
+            actualizarEtiquetaMesAnioBeneficios();
+            const ingresos = obtenerIngresosAnuales(anio);
+            const rolMeses = obtenerRolMensual(anio);
+            const tbody = document.getElementById('cuerpoDecimoTercero');
+            tbody.innerHTML = "";
+
+            NOMBRES_MESES.forEach((nombreMes, idx) => {
+                const ingMes = ingresos[idx] || 0;
+                const rolMes = rolMeses[idx] || 0;
+                const diffMes = rolMes - ingMes;
+                const dec13Mes = ingMes / 12;
 
                 tbody.innerHTML += `
                     <tr>
                         <td><b>${nombreMes} ${anio}</b></td>
                         <td>
-                            $ <input type="number" step="0.01" class="input-monto-tabla" value="${ingMes.toFixed(2)}" oninput="actualizarIngresoMes(${idx}, this.value)">
+                            $ <input type="number" step="0.01" id="ingMes_${idx}" class="input-monto-tabla" value="${ingMes.toFixed(2)}" oninput="actualizarIngresoMes(${idx}, this.value, false)" onchange="actualizarIngresoMes(${idx}, this.value, true)">
                         </td>
-                        <td style="font-weight:700; color:#0f172a;">${fmtDinero(rolMes, true)}</td>
-                        <td class="${claseDiff}">${textoDiff}</td>
-                        <td style="font-weight:700; color:#1e40af;">${fmtDinero(dec13Mes, true)}</td>
+                        <td>
+                            $ <input type="number" step="0.01" id="compRolMes_${idx}" class="input-monto-tabla" value="${rolMes.toFixed(2)}" oninput="actualizarComparativaRolMes(${idx}, this.value, false)" onchange="actualizarComparativaRolMes(${idx}, this.value, true)">
+                        </td>
+                        <td id="diffCompRol_${idx}" class="${claseDiferenciaComparativa(diffMes)}">${formatearDiferenciaComparativa(diffMes)}</td>
+                        <td id="dec13Mes_${idx}" style="font-weight:700; color:#1e40af;">${fmtDinero(dec13Mes, true)}</td>
                     </tr>
                 `;
             });
 
-            const totalDiffAnio = totalRolAnio - totalIngresosAnio;
-            const claseTotalDiff = Math.abs(totalDiffAnio) < 0.005 ? "var-neutra" : (totalDiffAnio > 0 ? "var-positiva" : "var-negativa");
-            const textoTotalDiff = modoPrivacidadActivo
-                ? "$ ••••"
-                : `${totalDiffAnio >= 0 ? "+" : "-"}$${Math.abs(totalDiffAnio).toFixed(2)}`;
-
-            tfoot.innerHTML = `
-                <tr style="background:#f1f5f9; font-weight:800;">
-                    <td style="text-align:right;">TOTAL ACUMULADO:</td>
-                    <td>${fmtDinero(totalIngresosAnio, true)}</td>
-                    <td>${fmtDinero(totalRolAnio, true)}</td>
-                    <td class="${claseTotalDiff}">${textoTotalDiff}</td>
-                    <td style="color:#065f46; font-size:14px;">${fmtDinero(totalDecimoTercero, true)}</td>
-                </tr>
-            `;
-
-            document.getElementById('resumenDecimoTercero').innerText = fmtDinero(totalDecimoTercero);
+            actualizarTotalesDecimoTerceroDOM(anio);
         }
 
-        function actualizarIngresoMes(mesIdx, valor) {
+        function actualizarIngresoMes(mesIdx, valor, formatear = false) {
             const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
+            const num = valor === "" ? 0 : (parseFloat(valor) || 0);
             const ingresos = obtenerIngresosAnuales(anio);
-            ingresos[mesIdx] = parseFloat(valor) || 0;
+            ingresos[mesIdx] = num;
             localStorage.setItem(`ingresosAnuales_${usuarioActivo}_${anio}`, JSON.stringify(ingresos));
-            renderizarTablaDecimoTercero();
+
+            if (formatear) {
+                const inp = document.getElementById(`ingMes_${mesIdx}`);
+                if (inp) inp.value = num.toFixed(2);
+            }
+
+            actualizarTotalesDecimoTerceroDOM(anio);
             recalcularBeneficiosExtra();
+        }
+
+        function actualizarComparativaRolMes(mesIdx, valor, formatear = false) {
+            const anio = parseInt(document.getElementById('selectorAnio').value, 10) || 2026;
+            const num = valor === "" ? 0 : (parseFloat(valor) || 0);
+            const rolMeses = obtenerRolMensual(anio);
+            rolMeses[mesIdx] = num;
+            localStorage.setItem(`rolMensual_${usuarioActivo}_${anio}`, JSON.stringify(rolMeses));
+
+            if (formatear) {
+                const inp = document.getElementById(`compRolMes_${mesIdx}`);
+                if (inp) inp.value = num.toFixed(2);
+            }
+
+            actualizarTotalesDecimoTerceroDOM(anio);
         }
 
         function recalcularBeneficiosExtra() {
