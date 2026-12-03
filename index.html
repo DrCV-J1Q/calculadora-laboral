@@ -1389,17 +1389,85 @@
             font-size: 14px;
         }
 
+        /* =========================================================
+           ROL DE PAGOS — DISEÑO EJECUTIVO PROFESIONAL
+           ========================================================= */
+        .rol-kpis-resumen {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .rol-kpi-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rol-kpi-card::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+
+        .rol-kpi-ing::before { background: #059669; }
+        .rol-kpi-egr::before { background: #dc2626; }
+        .rol-kpi-net::before { background: #1e40af; }
+
+        .rol-kpi-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #64748b;
+            padding-left: 6px;
+        }
+
+        .rol-kpi-val {
+            font-size: 19px;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            color: #0f172a;
+            padding-left: 6px;
+        }
+
+        .rol-kpi-ing .rol-kpi-val { color: #047857; }
+        .rol-kpi-egr .rol-kpi-val { color: #b91c1c; }
+        .rol-kpi-net .rol-kpi-val { color: #1e3a8a; }
+
         .rol-header-periodo {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 15px;
-            background: #f8fafc;
-            padding: 10px 14px;
-            border-radius: 10px;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 12px 16px;
+            border-radius: 12px;
             border: 1px solid #cbd5e1;
+            box-shadow: inset 0 1px 0 #ffffff;
+        }
+
+        .rol-periodo-etiqueta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0f172a;
         }
 
         .rol-fechas-grupo {
@@ -1409,52 +1477,231 @@
             gap: 8px;
         }
 
-        .rol-badge-naranja { background-color: #ea580c; color: white; font-weight: 700; padding: 6px 12px; border-radius: 6px; font-size: 12px; }
-        .rol-input-fecha { width: auto; min-height: 36px; margin: 0; padding: 6px 10px; font-size: 13px; font-weight: 600; background: white; }
-        .tabla-rol { width: 100%; border-collapse: collapse; min-width: 680px; border: 1px solid #94a3b8; }
-        .tabla-rol th { background-color: #808080; color: #ffffff; border: 1px solid #64748b; font-size: 12px; padding: 10px 8px; }
-        .tabla-rol td { border: 1px solid #cbd5e1; padding: 6px 8px; background-color: #ffffff; font-size: 13px; }
-        .celda-concepto { text-align: left; font-weight: 600; color: #1e293b; }
-        .celda-monto { text-align: right; white-space: nowrap; font-weight: 700; }
+        .rol-badge-naranja {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            color: #ffffff;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            padding: 6px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            box-shadow: 0 2px 5px rgba(234, 88, 12, 0.25);
+        }
+
+        .rol-input-fecha {
+            width: auto;
+            min-height: 36px;
+            margin: 0;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rol-tabla-wrap {
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.14);
+        }
+
+        .tabla-rol {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+            background: #ffffff;
+        }
+
+        .tabla-rol th.rol-th-meta {
+            background: #0f172a;
+            color: #cbd5e1;
+            border: 1px solid #1e293b;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            padding: 11px 8px;
+            text-align: center;
+        }
+
+        .tabla-rol th.rol-th-ingresos {
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+            color: #ecfdf5;
+            border: 1px solid #064e3b;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 11px 10px;
+            text-align: center;
+        }
+
+        .tabla-rol th.rol-th-descuentos {
+            background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%);
+            color: #fef2f2;
+            border: 1px solid #7f1d1d;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 11px 10px;
+            text-align: center;
+        }
+
+        .tabla-rol td {
+            border: 1px solid #e2e8f0;
+            padding: 8px 10px;
+            background-color: #ffffff;
+            font-size: 13px;
+            vertical-align: middle;
+            transition: background-color 0.15s ease;
+        }
+
+        .tabla-rol tbody tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .tabla-rol td.rol-td-vacio {
+            background-color: #f8fafc;
+        }
+
+        .celda-concepto {
+            text-align: left;
+            font-weight: 600;
+            font-size: 12.5px;
+            color: #1e293b;
+            letter-spacing: 0.2px;
+        }
+
+        .celda-monto {
+            text-align: right;
+            white-space: nowrap;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .rol-monto-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .rol-signo {
+            color: #64748b;
+            font-weight: 800;
+            font-size: 12.5px;
+        }
+
         .input-rol {
-            width: 88px;
-            padding: 5px 6px;
+            width: 96px;
+            padding: 6px 8px;
             margin: 0;
             text-align: right;
             font-weight: 700;
             font-size: 13px;
+            color: #0f172a;
             border: 1px solid #cbd5e1;
-            border-radius: 4px;
+            border-radius: 7px;
             background-color: #f8fafc;
+            font-variant-numeric: tabular-nums;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
         }
-        .input-rol-centro { width: 68px; text-align: center; }
-        .celda-gris-total { background-color: #808080 !important; color: #ffffff !important; font-weight: 700; text-align: center !important; }
-        .celda-valor-total { background-color: #f1f5f9 !important; font-weight: 800; font-size: 14px; text-align: right !important; }
-        .celda-neto {
-            background-color: #ecfdf5 !important;
+
+        .input-rol:hover {
+            border-color: #94a3b8;
+            background-color: #ffffff;
+        }
+
+        .input-rol:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
+            background-color: #ffffff;
+        }
+
+        .input-rol-centro {
+            width: 72px;
+            text-align: center;
             font-weight: 800;
-            font-size: 16px;
+        }
+
+        .rol-fila-totales td {
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-top: 2px solid #cbd5e1;
+        }
+
+        .celda-gris-total {
+            background: #0f172a !important;
+            color: #f8fafc !important;
+            font-weight: 800;
+            font-size: 11.5px;
+            letter-spacing: 0.5px;
+            text-align: center !important;
+            border-color: #1e293b !important;
+        }
+
+        .celda-valor-total {
+            background-color: #f1f5f9 !important;
+            font-weight: 900;
+            font-size: 14px;
+            color: #0f172a;
+            text-align: right !important;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .rol-etiqueta-neto {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%) !important;
+            color: #ffffff !important;
+            border-color: #064e3b !important;
+        }
+
+        .celda-neto {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
+            font-weight: 900;
+            font-size: 17px;
             color: #065f46;
             text-align: right !important;
             border: 2px solid #10b981 !important;
+            font-variant-numeric: tabular-nums;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
         }
+
         .btn-extraer-neto {
             width: 100%;
-            min-height: 36px;
+            min-height: 40px;
             margin: 0;
-            padding: 7px 10px;
-            font-size: 12px;
+            padding: 8px 14px;
+            font-size: 12.5px;
             font-weight: 700;
+            letter-spacing: 0.2px;
             border: none;
-            border-radius: 7px;
+            border-radius: 9px;
             cursor: pointer;
             color: #ffffff;
-            background-color: var(--success);
-            box-shadow: 0 2px 4px rgba(16, 185, 129, 0.25);
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 4px 10px -2px rgba(5, 150, 105, 0.4);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
         }
-        .btn-extraer-neto:hover { background-color: var(--success-hover); }
 
-        .barra-herramientas-rol { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .btn-extraer-neto:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px -2px rgba(5, 150, 105, 0.5);
+            filter: brightness(1.04);
+        }
+
+        .btn-extraer-neto:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        .barra-herramientas-rol {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
         .btn-mini {
             width: auto;
             min-height: 34px;
@@ -1838,7 +2085,8 @@
                 border-radius: 14px;
             }
             .panel-filtros-pro,
-            .qfm-grid-tarjetas {
+            .qfm-grid-tarjetas,
+            .rol-kpis-resumen {
                 grid-template-columns: 1fr;
             }
             .login-card {
@@ -2342,14 +2590,33 @@
 
             <!-- PESTAÑA 2: ROL DE PAGOS -->
             <div class="contenedor contenedor-ancho oculto" id="bloqueRol">
-                <h2>ROL DE PAGOS</h2>
-
-                <div class="barra-herramientas-rol">
+                <div class="cabecera-ejecutiva-planilla">
+                    <div class="titulo-planilla-grupo">
+                        <h2>ROL DE PAGOS</h2>
+                        <div class="subtitulo-planilla-periodo">
+                            <span>Liquidación de haberes, recargos y descuentos de ley</span>
+                        </div>
+                    </div>
                     <button type="button" class="btn-mini" onclick="cargarHorasDesdePlanilla()">🔄 Sincronizar Horas de la Planilla</button>
                 </div>
 
+                <div class="rol-kpis-resumen">
+                    <div class="rol-kpi-card rol-kpi-ing">
+                        <span class="rol-kpi-label">Total Ingresos</span>
+                        <span class="rol-kpi-val" id="rolKpiIngreso">$0.00</span>
+                    </div>
+                    <div class="rol-kpi-card rol-kpi-egr">
+                        <span class="rol-kpi-label">Total Descuentos</span>
+                        <span class="rol-kpi-val" id="rolKpiEgreso">$0.00</span>
+                    </div>
+                    <div class="rol-kpi-card rol-kpi-net">
+                        <span class="rol-kpi-label">Neto a Recibir</span>
+                        <span class="rol-kpi-val" id="rolKpiNeto">$0.00</span>
+                    </div>
+                </div>
+
                 <div class="rol-header-periodo">
-                    <strong style="font-size: 13px; color: #0f172a;">PERIODO (AUTOMÁTICO 16 - 15)</strong>
+                    <span class="rol-periodo-etiqueta">📅 PERIODO DE CORTE (16 - 15)</span>
                     <div class="rol-fechas-grupo">
                         <span class="rol-badge-naranja">DESDE</span>
                         <input type="date" id="rolDesde" class="rol-input-fecha" value="2026-10-16" onchange="recalcularRol()">
@@ -2358,74 +2625,71 @@
                     </div>
                 </div>
 
-                <div class="tabla-contenedor">
+                <div class="tabla-contenedor rol-tabla-wrap">
                     <table class="tabla-rol">
                         <thead>
                             <tr>
-                                <th style="width: 75px;"># DIAS</th>
-                                <th style="width: 85px;"># HORAS</th>
-                                <th colspan="2">INGRESOS</th>
-                                <th colspan="2">DESCUENTOS</th>
+                                <th class="rol-th-meta" style="width: 82px;"># DIAS</th>
+                                <th class="rol-th-meta" style="width: 92px;"># HORAS</th>
+                                <th class="rol-th-ingresos" colspan="2">INGRESOS</th>
+                                <th class="rol-th-descuentos" colspan="2">DESCUENTOS</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td><input type="number" id="rolDias" class="input-rol input-rol-centro" value="30"></td>
-                                <td></td>
+                                <td class="rol-td-vacio"></td>
                                 <td class="celda-concepto">SUELDO</td>
-                                <td class="celda-monto">$ <input type="number" id="rolSueldo" class="input-rol" value="487.77" step="0.01" oninput="calcularBIESSyFondoAuto()"></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolSueldo" class="input-rol" value="487.77" step="0.01" oninput="calcularBIESSyFondoAuto()"></div></td>
                                 <td class="celda-concepto">APORTE PERSONAL I.E.S.S / BIESS</td>
-                                <td class="celda-monto">$ <input type="number" id="rolIess" class="input-rol" value="89.69" step="0.01" oninput="recalcularRol()"></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolIess" class="input-rol" value="89.69" step="0.01" oninput="recalcularRol()"></div></td>
                             </tr>
                             <tr>
-                                <td></td>
+                                <td class="rol-td-vacio"></td>
                                 <td><input type="text" id="rolCantH50" class="input-rol input-rol-centro" value="00:00"></td>
                                 <td class="celda-concepto">HORAS EXTRAS AL 50%</td>
-                                <td class="celda-monto">$ <input type="number" id="rolValH50" class="input-rol" value="0.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolValH50" class="input-rol" value="0.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></div></td>
                                 <td class="celda-concepto">ANTICIPO DE SUELDO</td>
-                                <td class="celda-monto">$ <input type="number" id="rolAnticipo" class="input-rol" value="0.00" step="0.01" oninput="recalcularRol()"></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolAnticipo" class="input-rol" value="0.00" step="0.01" oninput="recalcularRol()"></div></td>
                             </tr>
                             <tr>
-                                <td></td>
+                                <td class="rol-td-vacio"></td>
                                 <td><input type="text" id="rolCantH100" class="input-rol input-rol-centro" value="00:00"></td>
                                 <td class="celda-concepto">HORAS EXTRAS AL 100%</td>
-                                <td class="celda-monto">$ <input type="number" id="rolValH100" class="input-rol" value="0.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolValH100" class="input-rol" value="0.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></div></td>
                                 <td class="celda-concepto">LUNCH</td>
-                                <td class="celda-monto">$ <input type="number" id="rolDescLunch" class="input-rol" value="0.00" step="0.01" oninput="recalcularRol()"></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolDescLunch" class="input-rol" value="0.00" step="0.01" oninput="recalcularRol()"></div></td>
                             </tr>
                             <tr>
-                                <td></td>
-                                <td></td>
+                                <td class="rol-td-vacio"></td>
+                                <td class="rol-td-vacio"></td>
                                 <td class="celda-concepto">FONDO DE RESERVA</td>
-                                <td class="celda-monto">$ <input type="number" id="rolFondoReserva" class="input-rol" value="79.06" step="0.01" oninput="recalcularRol()"></td>
-                                <td class="celda-concepto" style="color:#94a3b8; font-weight:400;">OTROS DESCUENTOS</td>
-                                <td class="celda-monto">$ <input type="number" id="rolOtrosDesc" class="input-rol" value="0.00" step="0.01" oninput="recalcularRol()"></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolFondoReserva" class="input-rol" value="79.06" step="0.01" oninput="recalcularRol()"></div></td>
+                                <td class="celda-concepto" style="color:#94a3b8; font-weight:500;">OTROS DESCUENTOS</td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolOtrosDesc" class="input-rol" value="0.00" step="0.01" oninput="recalcularRol()"></div></td>
                             </tr>
                             <tr>
-                                <td></td>
-                                <td></td>
+                                <td class="rol-td-vacio"></td>
+                                <td class="rol-td-vacio"></td>
                                 <td class="celda-concepto">BONO DE RESPONSABILIDAD</td>
-                                <td class="celda-monto">$ <input type="number" id="rolBonoResp" class="input-rol" value="15.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></td>
-                                <td></td>
-                                <td></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolBonoResp" class="input-rol" value="15.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></div></td>
+                                <td class="rol-td-vacio" colspan="2"></td>
                             </tr>
                             <tr>
-                                <td></td>
-                                <td></td>
+                                <td class="rol-td-vacio"></td>
+                                <td class="rol-td-vacio"></td>
                                 <td class="celda-concepto">BONO LUNCH</td>
-                                <td class="celda-monto">$ <input type="number" id="rolBonoLunch" class="input-rol" value="24.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></td>
-                                <td></td>
-                                <td></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolBonoLunch" class="input-rol" value="24.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></div></td>
+                                <td class="rol-td-vacio" colspan="2"></td>
                             </tr>
                             <tr>
-                                <td></td>
-                                <td></td>
+                                <td class="rol-td-vacio"></td>
+                                <td class="rol-td-vacio"></td>
                                 <td class="celda-concepto">BONO MOVILIZACIÓN</td>
-                                <td class="celda-monto">$ <input type="number" id="rolBonoMov" class="input-rol" value="20.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></td>
-                                <td></td>
-                                <td></td>
+                                <td class="celda-monto"><div class="rol-monto-wrap"><span class="rol-signo">$</span><input type="number" id="rolBonoMov" class="input-rol" value="20.00" step="0.01" oninput="calcularBIESSyFondoAuto()"></div></td>
+                                <td class="rol-td-vacio" colspan="2"></td>
                             </tr>
-                            <tr>
+                            <tr class="rol-fila-totales">
                                 <td colspan="2" style="border:none; background:transparent !important;"></td>
                                 <td class="celda-gris-total">TOTAL DE INGRESO</td>
                                 <td class="celda-valor-total">$ <span id="rolTotalIngreso">0.00</span></td>
@@ -2433,12 +2697,12 @@
                                 <td class="celda-valor-total">$ <span id="rolTotalEgreso">0.00</span></td>
                             </tr>
                             <tr>
-                                <td colspan="6" style="height: 10px; border: none; background: transparent !important;"></td>
+                                <td colspan="6" style="height: 8px; border: none; background: transparent !important;"></td>
                             </tr>
                             <tr>
                                 <td colspan="2" style="border:none; background:transparent !important;"></td>
-                                <td class="celda-gris-total">VALOR NETO A RECIBIR</td>
-                                <td class="celda-neto">$ <span id="rolNetoRecibir" style="color: #065f46; font-size: 16px;">0.00</span></td>
+                                <td class="celda-gris-total rol-etiqueta-neto">VALOR NETO A RECIBIR</td>
+                                <td class="celda-neto">$ <span id="rolNetoRecibir" style="color: #065f46; font-size: 17px;">0.00</span></td>
                                 <td colspan="2" style="border:none; background:transparent !important; padding: 4px 8px;">
                                     <button type="button" class="btn-extraer-neto" onclick="extraerNetoABeneficios()">
                                         📤 Enviar a Beneficios Sociales
@@ -3580,6 +3844,13 @@
             elIng.innerText = modoPrivacidadActivo ? "••••" : totalIngreso.toFixed(2);
             elEgr.innerText = modoPrivacidadActivo ? "••••" : totalEgreso.toFixed(2);
             elNet.innerText = modoPrivacidadActivo ? "••••" : netoRecibir.toFixed(2);
+
+            const kpiIng = document.getElementById('rolKpiIngreso');
+            const kpiEgr = document.getElementById('rolKpiEgreso');
+            const kpiNet = document.getElementById('rolKpiNeto');
+            if (kpiIng) kpiIng.innerText = fmtDinero(totalIngreso);
+            if (kpiEgr) kpiEgr.innerText = fmtDinero(totalEgreso);
+            if (kpiNet) kpiNet.innerText = fmtDinero(netoRecibir);
 
             if (usuarioActivo) {
                 const mesIdx = parseInt(document.getElementById('selectorMes').value, 10);
